@@ -1,0 +1,139 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyN89wBvl8NkBnTvKbA9ft1D",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/monicaramesh6121-sys/AI_Experts_LLM_AI/blob/main/M0L1_2_ipynb\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xQbFOldjYie2",
+        "outputId": "d80eb266-778a-43dc-b838-6e066de4c305"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "🤖 Hello! I am WebBot, your website opener.\n",
+            "What is your name? Manya\n",
+            "Nice to meet you, Manya!\n",
+            "Type a website name (like youtube, bbc.com or python.org),\n",
+            "or 'search <something>' to search Google. Type 'exit' to quit.\n",
+            "\n",
+            "Manya, which website? bbc.com\n",
+            "🤖 Opening: https://bbc.com\n",
+            "\n",
+            "Manya, which website? exit\n",
+            "🤖 Goodbye, Manya! Happy browsing! 👋\n"
+          ]
+        }
+      ],
+      "source": [
+        "# ===== WebBot: AI Website Opener =====\n",
+        "import re               # regular expressions: check and clean text\n",
+        "import webbrowser       # opens links in the default browser\n",
+        "import urllib.parse     # makes text safe to put inside a URL\n",
+        "\n",
+        "# Short names the bot already knows\n",
+        "shortcuts = {\n",
+        "    \"youtube\": \"https://www.youtube.com\",\n",
+        "    \"google\": \"https://www.google.com\",\n",
+        "    \"wikipedia\": \"https://www.wikipedia.org\",\n",
+        "    \"gmail\": \"https://mail.google.com\",\n",
+        "    \"github\": \"https://github.com\",\n",
+        "    \"codingal\": \"https://www.codingal.com\",\n",
+        "    \"maps\": \"https://maps.google.com\",\n",
+        "}\n",
+        "\n",
+        "def make_url(text):\n",
+        "    \"\"\"Convert what the user typed into a valid URL.\"\"\"\n",
+        "    text = text.strip().lower()\n",
+        "\n",
+        "    # 1. \"search <words>\" -> Google search\n",
+        "    if text.startswith(\"search \"):\n",
+        "        query = text[len(\"search \"):]\n",
+        "        return \"https://www.google.com/search?q=\" + urllib.parse.quote_plus(query)\n",
+        "\n",
+        "    # 2. A name the bot already knows\n",
+        "    if text in shortcuts:\n",
+        "        return shortcuts[text]\n",
+        "\n",
+        "    # 3. Already a full URL\n",
+        "    if text.startswith((\"http://\", \"https://\")):\n",
+        "        return text\n",
+        "\n",
+        "    # 4. Remove spaces: \"you tube\" -> \"youtube\"\n",
+        "    text = text.replace(\" \", \"\")\n",
+        "\n",
+        "    # 5. Has a dot, like \"bbc.com\" -> add https://\n",
+        "    if \".\" in text:\n",
+        "        return \"https://\" + text\n",
+        "\n",
+        "    # 6. Just a name, like \"amazon\" -> https://www.amazon.com\n",
+        "    return \"https://www.\" + text + \".com\"\n",
+        "\n",
+        "def is_valid(url):\n",
+        "    \"\"\"Simple check: https:// + name + . + ending of at least 2 letters.\"\"\"\n",
+        "    return re.match(r\"^https?://[\\w\\-.]+\\.[a-z]{2,}(/.*)?$\", url) is not None\n",
+        "\n",
+        "def main():\n",
+        "    print(\"🤖 Hello! I am WebBot, your website opener.\")\n",
+        "    name = input(\"What is your name? \").strip() or \"Friend\"\n",
+        "    print(f\"Nice to meet you, {name}!\")\n",
+        "    print(\"Type a website name (like youtube, bbc.com or python.org),\")\n",
+        "    print(\"or 'search <something>' to search Google. Type 'exit' to quit.\\n\")\n",
+        "\n",
+        "    while True:\n",
+        "        site = input(f\"{name}, which website? \").strip()\n",
+        "\n",
+        "        if site == \"\":\n",
+        "            print(\"🤖 Please type a website name.\\n\")\n",
+        "            continue\n",
+        "\n",
+        "        if site.lower() in (\"exit\", \"quit\", \"bye\"):\n",
+        "            print(f\"🤖 Goodbye, {name}! Happy browsing! 👋\")\n",
+        "            break\n",
+        "\n",
+        "        url = make_url(site)\n",
+        "\n",
+        "        if not is_valid(url):\n",
+        "            print(f\"🤖 Sorry, '{site}' doesn't look like a website. Try again.\\n\")\n",
+        "            continue\n",
+        "\n",
+        "        print(f\"🤖 Opening: {url}\")\n",
+        "        webbrowser.open(url)\n",
+        "        print()\n",
+        "\n",
+        "if __name__ == \"__main__\":\n",
+        "    main()"
+      ]
+    }
+  ]
+}
