@@ -1,7 +1,7 @@
+#Display & resize image with OpenCV
 #pip install opencv-python
+
 import cv2
-
-
 # Load the image
 
 image = cv2.imread('example.jpg')

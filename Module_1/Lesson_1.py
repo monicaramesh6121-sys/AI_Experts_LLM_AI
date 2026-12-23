@@ -1,3 +1,4 @@
+#Sentiment Spy
 #colorama library which is used to print colored text in the terminal
 # Textblob library which incorporates pre-trained models to analyse the emotional score(polarity) of input text
 
