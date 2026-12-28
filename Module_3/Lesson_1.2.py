@@ -1,3 +1,5 @@
+# Image Manipulation Challenge
+
 # ⚠️ WARNINGS - read before running:
 # ⚠️ 1. For Python 3.13. Install once in the VS Code terminal (keep the quotes):
 # ⚠️    pip install "opencv-contrib-python<5" matplotlib
