@@ -5,7 +5,7 @@ Run:  python spam_shield_app.py   then open http://127.0.0.1:7860
 Do not use launch(share=True): it makes a public link to your computer.
 """
 import gradio as gr
-from spam_shield import THRESHOLD, classify, explain, spam_score
+from Lesson_1_1 import THRESHOLD, classify, explain, spam_score
 
 
 def check(message):

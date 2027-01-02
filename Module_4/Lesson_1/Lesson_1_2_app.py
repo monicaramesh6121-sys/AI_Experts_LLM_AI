@@ -11,7 +11,7 @@ Bakery Help Desk web page (Gradio). Final step of the activity.
 # Import Gradio to build the web page
 import gradio as gr
 # Import the sorter pieces from bakery_desk.py
-from bakery_desk import THRESHOLD, classify, explain, urgency_score
+from Lesson_1_2 import THRESHOLD, classify, explain, urgency_score
 
 
 def check(message):
